@@ -1,0 +1,11 @@
+# Build artifacts
+/target/
+Cargo.lock
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+.env
+.env.*
