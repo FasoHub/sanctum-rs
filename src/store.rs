@@ -170,7 +170,7 @@ impl TokenStore for MemoryStore {
             .cloned()
             .collect();
 
-        matched.sort_by(|a, b| b.id.cmp(&a.id));
+        matched.sort_by_key(|a| std::cmp::Reverse(a.id));
 
         if opts.offset >= matched.len() {
             return Ok(Vec::new());
