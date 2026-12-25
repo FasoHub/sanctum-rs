@@ -200,9 +200,7 @@ impl TokenStore for MemoryStore {
             return Err(SanctumError::TokenNotFound);
         };
 
-        let should_update = tok
-            .last_used_at
-            .is_none_or(|last| last < min_threshold);
+        let should_update = tok.last_used_at.is_none_or(|last| last < min_threshold);
         if should_update {
             tok.last_used_at = Some(used_at);
             tok.updated_at = used_at;

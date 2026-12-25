@@ -103,7 +103,9 @@ fn parses_and_verifies_tokens_strictly() {
     assert_eq!(raw.id, None);
     assert_eq!(raw.secret, "secretWithoutId");
 
-    for bad in ["", " 1|abc", "0|abc", "-2|abc", "abc|def", "1|", "|abc", "1|a|b"] {
+    for bad in [
+        "", " 1|abc", "0|abc", "-2|abc", "abc|def", "1|", "|abc", "1|a|b",
+    ] {
         assert_eq!(parse_plain_text_token(bad), Err(SanctumError::InvalidToken));
     }
 
@@ -156,10 +158,11 @@ fn spa_stateful_origin_csrf_and_acting_as() {
         SanctumManager::<MemoryStore>::authorize_all(&ctx.token, &["posts:read", "posts:write"]),
         Err(SanctumError::Forbidden)
     );
-    assert!(
-        SanctumManager::<MemoryStore>::authorize_any(&ctx.token, &["posts:write", "posts:read"])
-            .is_ok()
-    );
+    assert!(SanctumManager::<MemoryStore>::authorize_any(
+        &ctx.token,
+        &["posts:write", "posts:read"]
+    )
+    .is_ok());
 }
 
 #[test]
@@ -176,7 +179,13 @@ fn revocation_pagination_and_thread_safety() {
     }
 
     let page = mgr
-        .list_tokens(&user, ListOptions { limit: 2, offset: 1 })
+        .list_tokens(
+            &user,
+            ListOptions {
+                limit: 2,
+                offset: 1,
+            },
+        )
         .expect("list tokens");
     assert_eq!(page.len(), 2);
     assert_eq!(page[0].id, 4);
