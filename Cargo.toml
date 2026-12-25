@@ -7,9 +7,13 @@ description = "API personal access token and SPA authentication ported from lara
 repository = "https://github.com/FasoHub/sanctum-rs"
 homepage = "https://github.com/FasoHub/ecosystem"
 keywords = ["laravel", "sanctum", "auth", "api-tokens", "fasohub"]
-categories = ["web-programming"]
+categories = ["web-programming", "authentication"]
 
 [dependencies]
+getrandom = "0.2"
+sha2 = "0.10"
+subtle = "2"
+thiserror = "2"
 
 [lints.rust]
 unsafe_code = "forbid"
